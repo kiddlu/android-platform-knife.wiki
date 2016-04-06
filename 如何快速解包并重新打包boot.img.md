@@ -1,4 +1,4 @@
-#### 如何解包并重新打包boot.img(recovery.img同理)
+#### 如何快速解包并重新打包boot.img(recovery.img同理)
 首先需要了解boot.img是怎么生成的。
 
 boot.img是使用mkbootimage，将六项参数打包生成的。其中包括zImage, dt.img，ramdisk.gz, cmdline参数，page值，还有内核基地址。
