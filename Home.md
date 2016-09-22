@@ -1,4 +1,4 @@
-# Welcome to the android-host-knife wiki!
+# Welcome to the android-platform-knife wiki!
 
 欢迎大家来到这里，本Wiki主旨的介绍该项目输出的工具具体使用方法。方便大家debug和快速定位问题。
 
