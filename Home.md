@@ -15,4 +15,4 @@
 
 #### [05.如何快速重编bootimage和aboot](https://github.com/kiddlu/android-platform-knife/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%87%8D%E7%BC%96bootimage%E5%92%8Caboot)
 
-#### [06.Android Debug Kit的使用说明](https://github.com/kiddlu/android-platform-knife/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%87%8D%E7%BC%96bootimage%E5%92%8Caboot)
+#### [06.Android Debug Kit的使用说明](https://github.com/kiddlu/android-platform-knife/wiki/Android-Debug-Kit%E7%9A%84%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
