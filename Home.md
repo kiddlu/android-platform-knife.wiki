@@ -12,3 +12,6 @@
 #### [03.高通方案生成大包后，如何刷机](https://github.com/kiddlu/android-platform-knife/wiki/%E9%AB%98%E9%80%9A%E6%96%B9%E6%A1%88%E7%94%9F%E6%88%90%E5%A4%A7%E5%8C%85%E5%90%8E%EF%BC%8C%E5%A6%82%E4%BD%95%E5%88%B7%E6%9C%BA)
 
 #### [04.如何制作OTA升级包](https://github.com/kiddlu/android-platform-knife/wiki/%E5%A6%82%E4%BD%95%E5%88%B6%E4%BD%9COTA%E5%8D%87%E7%BA%A7%E5%8C%85)
+
+#### [05.如何快速重编bootimage和aboot](https://github.com/kiddlu/android-platform-knife/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%87%8D%E7%BC%96bootimage%E5%92%8Caboot)
+
