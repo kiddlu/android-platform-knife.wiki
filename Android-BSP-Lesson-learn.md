@@ -1,7 +1,11 @@
 #Android BSP Lesson learn
 
+##Index
+* [Kickoff](#https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#Kickoff)
+* [Boot](#https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#Boot)
+
 ##Kickoff
-首先就是project的setup，先与CM合作布置好整个project，要跟vendor相似，但又独立与vendor。
+首先就是project的setup，先与CM合作布置好整个project，建好分支，要跟vendor相似，但又独立与vendor。
 
 - Android与OEM的repo布置，各个子系统的编译，build error fix，在参考板上先把软件跑起来。
 
@@ -33,7 +37,6 @@
   `3.从GPIO引脚状态，或者分区变量，确定cmdline的传参`<br>
   `4.user版本中干掉fastboot flash erase等功能`<br>
   `5.引导选dts时可能会出现选不上的情况，看经验了`<br>
-  `6.lk会有安全性问题`<br>
 
 ##Linux init
 这个阶段可以看作kernel初始化，一直到init进程拉起adb，直到zygote启动前的阶段。
@@ -56,19 +59,15 @@
 
 - FTM版本在射频校准之前不会启动Android，否则误测会比较高，用cmdline控制。
 
-
-
-###3. Kernel Stability
+## Stability
+###Kernel
 这个主要是解dump和修复内存泄漏问题，不黑屏，不死机，不无故重启，不突然掉电，不出现内存溢出。<br>
 有时候不完全是软件问题，比如上面说那Hardware的问题。一般一个新平台，都要更新一版ramdump parser。<br>
 这个可以从高通release出来的包中拿到，也可以从 https://source.codeaurora.org/quic/la 下载。<br>
 dump尽量给高通提case，最好提前做好dump解析工具，事半功倍。
 内存泄露问题比较难跟，可能需要找技术大牛一起确认了。
 
-###4. Boot & Kernel security
-主要是反root，反lk 进行fastboot flash刷机。这些都比较困难。一起攻关吧。<br>
-
-###5. Native Stability
+###Native
 这个也出过不少问题，netd多线程互锁导致了system_server restart。<br>
 fingerprintd在zygote重启后，出现fetal error，但是却没有重启，导致指纹无法使用。<br>
 daemon没有SE权限导致一些功能不能用或者反复重启，<br>
@@ -83,9 +82,25 @@ logcat起不来，或者起来之后莫名其妙挂掉。<br>
 ###8. Offline log & dump
 离线的log和dump，需要起logcat和klogd这两个daemon，user版本开启的机制。
 
+##Optimize
+###boot speed up
+###remove vendor useless module
+###IO
+###Net
+###
 
-##Branch 
+##Security
+
+###Boot & Kernel security
+主要是反root，反lk 进行fastboot flash刷机。这些都比较困难。一起攻关吧。<br>
+
+##Branch
+###smandroid
+原生线，项目初期进行bringup，调试硬件时用的，后期几乎
 ###Main Line
+- 日常开发主线
+- Feature 只
+
 ###MOL
 
 ###Factory
@@ -97,7 +112,7 @@ logcat起不来，或者起来之后莫名其妙挂掉。<br>
 	Secure boot		
 	指纹支付		
 	OTA/recovery		
-	动态调整kernel loglevel		
+	动态调整kernel loglevel
 
 
 ##Hardware
@@ -112,3 +127,6 @@ logcat起不来，或者起来之后莫名其妙挂掉。<br>
 - 刷机出现比特位反转，最后查明是电脑USB口的电压和线材问题
 
 - 硬件干扰波拉死RPM导致dump的问题
+
+- 虽然不是自己遇到的，但是一个很经典，软件定位硬件问题的例子，出现在Playstation经典游戏《古惑狼》上<br>
+[http://blog.jobbole.com/50995/](http://blog.jobbole.com/50995/)
