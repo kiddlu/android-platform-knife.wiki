@@ -3,6 +3,13 @@
 ##Index
 * [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#kickoff)
 * [Boot](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#boot)
+* [Linux init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#linux-init)
+* [Android init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#android-init)
+* [Stability](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#stability)
+* [Optimize](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#optimize)
+* [Security](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#security)
+* [Branch](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#branch)
+* [Hardware](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#hardware)
 
 ##Kickoff
 首先就是project的setup，先与CM合作布置好整个project，建好分支，要跟vendor相似，但又独立与vendor。
