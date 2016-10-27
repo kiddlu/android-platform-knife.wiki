@@ -1,8 +1,8 @@
 #Android BSP Lesson learn
 
 ##Index
-* [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#Kickoff)
-* [Boot](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#Boot)
+* [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#kickoff)
+* [Boot](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#boot)
 
 ##Kickoff
 首先就是project的setup，先与CM合作布置好整个project，建好分支，要跟vendor相似，但又独立与vendor。
