@@ -8,6 +8,7 @@
 * [Stability](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#stability)
 * [Optimize](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#optimize)
 * [Security](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#security)
+* [Recovery](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#recovery)
 * [Branch](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#branch)
 * [Hardware](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#hardware)
 
@@ -39,23 +40,26 @@
 - bootloader会有初始化ddr，初始化charger，存在线dump，离线dump和传board-id等功能，前期不要改动。
 
 - lk在引导成功后中要加入许多功能，前期除了DTS选择外，同样不改动。<br>
-  `1.LCD和Charge的功能`<br>
+  `1.LCD，Charge和LED等功能`<br>
   `2.添加menu，进入DL和Fastboot模式，UART/Headset切换，是否禁用SELinux，控制kernel loglevel`<br>
   `3.从GPIO引脚状态，或者分区变量，确定cmdline的传参`<br>
   `4.user版本中干掉fastboot flash erase等功能`<br>
   `5.引导选dts时可能会出现选不上的情况，看经验了`<br>
 
+- boot阶段的调试，基本只能靠串口
+
 ##Linux init
 这个阶段可以看作kernel初始化，一直到init进程拉起adb，直到zygote启动前的阶段。
 
-- adb没有启动，adb shell返回/system/bin/sh没法执行，就是system分区没能挂载起来。<br>
+- on fs阶段，init会解析fstab的内容，和init.rc脚本，挂载上所有分区（system/userdata/zram/modem...）。<br>
+部分分区有SELinux的要求，要加上`context=u:object_r:xxx_file:s0`
+
+- adb启动了，但adb shell返回/system/bin/sh没法执行，就是system分区没能挂载起来。<br>
 这时你可能需要Android-Platform-Knife解析下system分区没有挂载上的原因。
 
-- SELinux同样可能导致系统无法启动，首板时可以关闭SE。
+- SELinux同样可能导致系统无法启动，首板时可以关闭SE，`BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive`。
 
 - init拉service时，会检查SE domain，没有规则会报错，开始时可以关闭。
-
-- 使用bootchart和bootgraph分析启动过程，一般耗时在serial driver上，还有camera与media_server的互等。10秒启机是可能的。
 
 ##Android init
 这个阶段是从zygote启动到界面显示launcher的阶段。这是属于Framework层的事，但在原生版本上，还是需要带起来。
@@ -64,15 +68,17 @@
 
 - 首次开机，起到launcher之前，需要把没有编译的apk都编译一遍，过程很慢，发热，掉核。
 
-- FTM版本在射频校准之前不会启动Android，否则误测会比较高，用cmdline控制。
+- FTM版本在射频校准之前不会启动Android Framework，否则误测会比较高，用cmdline控制。
 
 ## Stability
+
 ###Kernel
-这个主要是解dump和修复内存泄漏问题，不黑屏，不死机，不无故重启，不突然掉电，不出现内存溢出。<br>
-有时候不完全是软件问题，比如上面说那Hardware的问题。一般一个新平台，都要更新一版ramdump parser。<br>
-这个可以从高通release出来的包中拿到，也可以从 https://source.codeaurora.org/quic/la 下载。<br>
-dump尽量给高通提case，最好提前做好dump解析工具，事半功倍。
-内存泄露问题比较难跟，可能需要找技术大牛一起确认了。
+这个主要是解dump和修复内存泄漏问题，不黑屏，不死机，不无故重启，不突然掉电，不出现内存溢出。
+
+- 有时候不完全是软件问题，可能是硬件原因。
+- 一般一个新平台，都要更新一版ramdump parser。这个可以从高通release出来的包中拿到，也可以从 https://source.codeaurora.org/quic/la 下载。
+- dump尽量先给高通提case，最好提前做好dump解析工具，事半功倍。
+- 内存泄露问题比较难跟，kmemleak，frace，/proc等都用上，最好找到复现方法，写好复现脚本。
 
 ###Native
 这个也出过不少问题，netd多线程互锁导致了system_server restart。<br>
@@ -91,36 +97,80 @@ logcat起不来，或者起来之后莫名其妙挂掉。<br>
 
 ##Optimize
 ###boot speed up
-###remove vendor useless module
+- 使用bootgraph分析kernel启动过程，一般耗时在serial driver上。
+- 使用bootchart分析init启动过程，耗时可能在camera与media_server的互等上。
+- 开启bootchart需要init支持，还需要添加命令行参数`BOARD_KERNEL_CMDLINE += androidboot.bootchart=120`，之前有个bug就是init解析参数出了问题，导致无法开启bootchart。
+- 我做好了[解析脚本封装](https://github.com/kiddlu/oh-my-tools/blob/master/windows/android/bootanalyse.sh)
+
+###app launch lentency
+- 使用systrace可以分析 
+- 写一个简单的demo app
+- 可优化的空间，较少log输出，降低logcat的优先级，把非关键的daemon迁移小核心上
+###remove useless module
+- 使用我的[adk.sh](https://github.com/kiddlu/android-platform-knife/wiki/Android-Debug-Kit%E7%9A%84%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)分析
+- vendor自带的module，一般有宏控制，注释掉就可以
+- vendor的测试apk，需要去Android.mk中注释掉
+- 去除哪些部分，需要看经验，把进度放慢一点，不要一次都踢完，保证系统稳定性优先
+
 ###IO
+- 移植sdcardfs，
+- 
+
 ###Net
-###
+- 优化TCP/IP协议栈，默认参数
+
+###Memory
+- Swap to ZRAM
+- Kernel Same-page Merging (KSM)
+- Reduced system memory
 
 ##Security
 
-###Boot & Kernel security
-主要是反root，反lk 进行fastboot flash刷机。这些都比较困难。一起攻关吧。<br>
+https://source.android.com/security/index.html
+
+###Boot
+- 反fastboot unlock，进行fastboot flash刷机
+
+###Kernel
+- 主要是反root，这个比较困难，一般是对root软件进行反汇编，看它动了哪些节点，静态分析动态分析都需要用上。
+
+###SELinux
+- 为我们自己的东西建立domain
+
+- 彻底了解整套体系，需要系统性学习，甚至阅读[源代码](https://github.com/SELinuxProject)
+
+- ps -Z / ls -Z 能看到进程和文件的SELinux属性
+
+###Filesystem Permissions
+- 主要是Linux文件系统的权限管理，user，group，others权限的问题，报错一般是`Operation not permitted`或者`Permission denied`。但程序中有可能没有检查返回值，出现其他衍生报错，这时需要strace来定位。
+
+###Secure boot
+
+###Fingerprint
+- 指纹支付
+
+###dm-verity
+- 当前我们是不强制的，在fstab中把`forceencrypt改成了encryptable`
+
+
+##Recovery
+- OTA升级包的制作
+- adb shell可执行的命令
+- sdcard功能模拟
+- log导出
 
 ##Branch
-###smandroid
-原生线，项目初期进行bringup，调试硬件时用的，后期几乎
+###Android-orig
+- 原生线，项目初期进行bringup，调试硬件时用的，后期仅仅用作对比调试用，很少维护。
+
 ###Main Line
-- 日常开发主线
-- Feature 只
+- 日常开发主线 
 
 ###MOL
+- 主线在一段时间拉出来的版本，只修复bug，不进新feature，稳定后推给用户。
 
-###Factory
-一般是eng的，会有很多工厂需求要进，比如干掉锁屏和输入法，干掉所有第三方App，极速开机，具体需求需要跟PM确定。
-
-	performance optimize(app launch lentency + bootup + system )		
-	sdcardfs替换fuse sdcard	替换原生sdcard实现，改为使用sdcardfs，提高IO效率	Enhancemend
-	ramdump(sbl+导出脚本+分析脚本)
-	Secure boot		
-	指纹支付		
-	OTA/recovery		
-	动态调整kernel loglevel
-
+###Factory Line
+- 工厂线，会有很多工厂需求要进，比如干掉锁屏和输入法，干掉所有第三方App，极速开机，一般是eng版本，具体需求需要跟PM还有生产部门确定。
 
 ##Hardware
 辅助硬件定位问题，手机系统复杂性，很多问题可能并不是软件原因导致的，但需要软件辅助硬件，帮他们的检查问题。
