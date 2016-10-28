@@ -19,6 +19,8 @@
 
 - 在参考版上验证vendor的烧录工具，刷机流程，能否支持命令行脚本，adb，fastboot等命令是否兼容。
 
+- UFS需要先进行provision，EMMC不需要。
+
 - device/vendor 下建立对应的项目目录，比如msm8974->sfo，这里坑特别多，但是没有什么好方法避免。<br>
 比如一份配置文件复制时，从ASIC格式变成UTF-8，多出来一些不可见字符，导致编译出错，这只能细心+经验。<br>
 如果一个平台对应的proj很多（US版本，高低端，CDMA版本），则需要建立common性的架构，再由各个proj来include。
