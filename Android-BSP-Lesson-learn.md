@@ -81,12 +81,15 @@
 - 内存泄露问题比较难跟，kmemleak，frace，/proc等都用上，最好找到复现方法，写好复现脚本。
 
 ###Native
-这个也出过不少问题，netd多线程互锁导致了system_server restart。<br>
-fingerprintd在zygote重启后，出现fetal error，但是却没有重启，导致指纹无法使用。<br>
-daemon没有SE权限导致一些功能不能用或者反复重启，<br>
-logcat起不来，或者起来之后莫名其妙挂掉。<br>
-段错误，系统调用不返回，没有办法reboot，服务不响应，unix权限不对，多线程互锁，大量僵尸类似这种问题。<br>
-有些daemon还是vendor二进制文件，所以调试起来会很困难，一起解决。
+这个也出过不少问题
+
+- netd多线程互锁导致了system_server restart。<br>
+- fingerprintd在zygote重启后，出现fetal error，但是却没有重启，导致指纹无法使用。<br>
+
+- daemon没有SE权限导致一些功能不能用或者反复重启，<br>
+- logcat起不来，或者起来之后莫名其妙挂掉。<br>
+- 段错误，系统调用不返回，没有办法reboot，服务不响应，unix权限不对，多线程互锁，大量僵尸类似这种问题。<br>
+- 有些daemon还是vendor二进制文件，所以调试起来会很困难，一起解决。
 
 ###6. Kernel config
 主要是检查vendor默认的是不是有些配置项没选上，经常会出现VPN用不了，流量统计用不了，都是因为kernel config没配置好。<br>
@@ -113,8 +116,7 @@ logcat起不来，或者起来之后莫名其妙挂掉。<br>
 - 去除哪些部分，需要看经验，把进度放慢一点，不要一次都踢完，保证系统稳定性优先
 
 ###IO
-- 移植sdcardfs，
-- 
+- 移植sdcardfs，优化IO性能
 
 ###Net
 - 优化TCP/IP协议栈，默认参数
@@ -145,6 +147,8 @@ https://source.android.com/security/index.html
 - 主要是Linux文件系统的权限管理，user，group，others权限的问题，报错一般是`Operation not permitted`或者`Permission denied`。但程序中有可能没有检查返回值，出现其他衍生报错，这时需要strace来定位。
 
 ###Secure boot
+- efuse熔丝，不可逆
+- SE的手机，9008不能刷非SE版本的软件
 
 ###Fingerprint
 - 指纹支付
