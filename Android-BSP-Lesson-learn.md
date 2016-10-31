@@ -111,6 +111,7 @@
 - 使用systrace可以分析 
 - 写一个简单的demo app
 - 可优化的空间，较少log输出，降低logcat的优先级，把非关键的daemon迁移小核心上
+
 ###remove useless module
 - 使用我的[adk.sh](https://github.com/kiddlu/android-platform-knife/wiki/Android-Debug-Kit%E7%9A%84%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)分析
 - vendor自带的module，一般有宏控制，注释掉就可以
