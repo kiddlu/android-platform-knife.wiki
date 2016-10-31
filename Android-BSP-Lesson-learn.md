@@ -89,7 +89,7 @@
 - fingerprintd在zygote重启后，出现fetal error，但是却没有重启，导致指纹无法使用。<br>
 
 - daemon没有SE权限导致一些功能不能用或者反复重启，<br>
-- logcat起不来，或者起来之后莫名其妙挂掉。<br>
+- logcat起不来，或者起来之后莫名其妙挂掉。后来查明是往userdata分区存离线log，导致verify出错，把校验去掉。<br>
 - 段错误，系统调用不返回，没有办法reboot，服务不响应，unix权限不对，多线程互锁，大量僵尸类似这种问题。<br>
 - 有些daemon还是vendor二进制文件，所以调试起来会很困难，一起解决。
 
