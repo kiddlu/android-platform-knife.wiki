@@ -1,4 +1,4 @@
-#Android BSP Lesson learn
+#Android BSP Lesson Learn
 
 ##Index
 * [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#kickoff)
