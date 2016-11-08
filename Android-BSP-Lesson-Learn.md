@@ -11,6 +11,7 @@
 * [Recovery](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#recovery)
 * [Branch](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#branch)
 * [Hardware](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#hardware)
+* [Business](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#business)
 
 ##Kickoff
 首先就是project的setup，先与CM合作布置好整个project，建好分支，要跟vendor相似，但又独立与vendor。
@@ -194,3 +195,10 @@ https://source.android.com/security/index.html
 
 - 虽然不是自己遇到的，但是一个很经典，软件定位硬件问题的例子，出现在Playstation经典游戏《古惑狼》上<br>
 [http://blog.jobbole.com/50995/](http://blog.jobbole.com/50995/)
+
+##Business
+有时候即使技术上都没问题，也还会出很多问题。
+手机是个极度复杂的项目，供应链繁多复杂。供应商随时有可能变更，倒闭，或者不跟你合作了。
+之前我们遇到的一个问题就是升级 Android 大版本时，没有得到某家无线巨头供应商的支持，原因很多，导致我们的大版本升级浪费了很多人力和时间，so，不想太多展开。
+
+经验就是，选最可靠的合作伙伴，选支持最完善的平台，一开始就要从项目可维护性出发，什么性能价格优先级。。。都是假的。。。
