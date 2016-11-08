@@ -1,17 +1,17 @@
-#Android BSP Lesson Learn
+#Android BSP Lessons Learned
 
 ##Index
-* [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#kickoff)
-* [Boot](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#boot)
-* [Linux init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#linux-init)
-* [Android init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#android-init)
-* [Stability](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#stability)
-* [Optimize](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#optimize)
-* [Security](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#security)
-* [Recovery](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#recovery)
-* [Branch](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#branch)
-* [Hardware](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#hardware)
-* [Business](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lesson-learn#business)
+* [Kickoff](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#kickoff)
+* [Boot](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#boot)
+* [Linux init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#linux-init)
+* [Android init](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#android-init)
+* [Stability](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#stability)
+* [Optimize](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#optimize)
+* [Security](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#security)
+* [Recovery](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#recovery)
+* [Branch](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#branch)
+* [Hardware](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#hardware)
+* [Business](https://github.com/kiddlu/android-platform-knife/wiki/Android-BSP-Lessons-learned#business)
 
 ##Kickoff
 首先就是project的setup，先与CM合作布置好整个project，建好分支，要跟vendor相似，但又独立与vendor。
