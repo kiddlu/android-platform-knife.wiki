@@ -140,6 +140,8 @@ https://source.android.com/security/index.html
 
 - ps -Z / ls -Z 能看到进程和文件的SELinux属性
 
+- system/bin/下的可执行文件，需要编译systemimage才会生效。
+
 ###Filesystem Permissions
 - 主要是Linux文件系统的权限管理，user，group，others权限的问题，报错一般是`Operation not permitted`或者`Permission denied`。但程序中有可能没有检查返回值，出现其他衍生报错，这时需要strace来定位。
 
