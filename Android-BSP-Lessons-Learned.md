@@ -94,13 +94,6 @@
 - 段错误，系统调用不返回，没有办法reboot，服务不响应，unix权限不对，多线程互锁，大量僵尸类似这种问题。<br>
 - 有些daemon还是vendor二进制文件，所以调试起来会很困难，一起解决。
 
-###6. Kernel config
-主要是检查vendor默认的是不是有些配置项没选上，经常会出现VPN用不了，流量统计用不了，都是因为kernel config没配置好。<br>
-以后除了这个，还要在hwinfo中加入对应的inode，共user space使用。还需要一些宏判断当前平台。<br>
-
-###8. Offline log & dump
-离线的log和dump，需要起logcat和klogd这两个daemon，user版本开启的机制。
-
 ##Optimize
 ###boot speed up
 - 使用bootgraph分析kernel启动过程，一般耗时在serial driver上。
@@ -167,6 +160,17 @@ https://source.android.com/security/index.html
 - sdcard功能模拟
 - log导出
 
+##Feature
+
+###主要是检查vendor默认的是不是有些配置项没选上，经常会出现VPN用不了，流量统计用不了，都是因为kernel config没配置好。<br>
+还要在hwinfo中加入对应的inode，给user space使用。还需要一些宏判断当前平台。<br>
+
+###Offline log & dump
+离线的log和dump，需要起logcat和klogd这两个daemon，user版本开启的机制。
+
+###USB Func
+OTG，MTP，CDROM，Diag，Adb等功能都需要加上，驱动需要根据Fun MI来做匹配。<br>
+具体check [https://github.com/kiddlu/windows-android-driver](https://github.com/kiddlu/windows-android-driver)
 ##Branch
 ###Android-orig
 - 原生线，项目初期进行bringup，调试硬件时用的，后期仅仅用作对比调试用，很少维护。
