@@ -79,12 +79,14 @@
 ## Stability
 
 ###Kernel
-这个主要是解dump和修复内存泄漏问题，不黑屏，不死机，不无故重启，不突然掉电，不出现内存溢出。
+这个主要是解dump和修复内存泄漏问题，不黑屏，不死机，不无故重启，不突然掉电，不出现内存溢出，可以正常休眠。
 
 - 有时候不完全是软件问题，可能是硬件原因。
 - 一般一个新平台，都要更新一版ramdump parser。这个可以从高通release出来的包中拿到，也可以从 https://source.codeaurora.org/quic/la 下载。
 - dump尽量先给高通提case，最好提前做好dump解析工具，事半功倍。
 - 内存泄露问题比较难跟，kmemleak，frace，/proc等都用上，最好找到复现方法，写好复现脚本。
+- suspend and resume逻辑问题，中断重入问题导致系统多拿一个锁，无法休眠。
+- no_console_suspend可以在系统休眠是仍然开启串口中断。
 
 ###Native
 这个也出过不少问题
@@ -102,6 +104,7 @@
 - 使用bootgraph分析kernel启动过程，一般耗时在serial driver上。
 - 使用bootchart分析init启动过程，耗时可能在camera与media_server的互等上。
 - 开启bootchart需要init支持，还需要添加命令行参数`BOARD_KERNEL_CMDLINE += androidboot.bootchart=120`，之前有个bug就是init解析参数出了问题，导致无法开启bootchart。
+- bootgraph的开启参数，`BOARD_KERNEL_CMDLINE += printk.time=1 initcall_debug`
 - 我做好了[解析脚本封装](https://github.com/kiddlu/oh-my-tools/blob/master/windows/android/bootanalyse.sh)
 
 ###app launch lentency
