@@ -190,7 +190,14 @@ OTG，MTP，CDROM，Diag，Adb等功能都需要加上，驱动需要根据Fun M
 - 主线在一段时间拉出来的版本，只修复bug，不进新feature，稳定后推给用户。
 
 ###Factory Line
-- 工厂线，会有很多工厂需求要进，比如干掉锁屏和输入法，干掉所有第三方App，极速开机，一般是eng版本，具体需求需要跟PM还有生产部门确定。
+- 会有很多工厂需求要进: 
+
+- 比如干掉锁屏和输入法
+- 干掉所有第三方App，干掉多余APK
+- 极速开机，加入WITH_DEXPREOPT优化
+- eng版本，root权限，关闭SElinux
+- Diag功能扩展
+- Windows驱动，IgnoreHWSerNum开关，一拖多需求
 
 ##Hardware
 辅助硬件定位问题，手机系统复杂性，很多问题可能并不是软件原因导致的，但需要软件辅助硬件，帮他们的检查问题。
