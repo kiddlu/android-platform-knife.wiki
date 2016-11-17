@@ -64,6 +64,9 @@
 
 - init拉service时，会检查SE domain，没有规则会报错，开始时可以关闭。
 
+- init进程会把kernel cmdline中androidboot.xxx转换成ro.boot.xxx设置到property当中。
+`main -> process_kernel_cmdline -> import_kernel_cmdline -> import_kernel_nv`
+
 ##Android init
 这个阶段是从zygote启动到界面显示launcher的阶段。这是属于Framework层的事，但在原生版本上，还是需要带起来。
 
