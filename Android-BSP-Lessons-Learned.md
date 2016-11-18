@@ -119,7 +119,9 @@
 - 去除哪些部分，需要看经验，把进度放慢一点，不要一次都踢完，保证系统稳定性优先
 
 ###IO
-- 移植sdcardfs，优化IO性能
+- 移植sdcardfs，优化IO性能。
+- 底层使用f2fs，较少碎片碎片。
+- 调试readahead
 
 ###Net
 - 优化TCP/IP协议栈，默认参数
@@ -179,6 +181,12 @@ https://source.android.com/security/index.html
 ###USB Func
 OTG，MTP，CDROM，Diag，Adb等功能都需要加上，驱动需要根据Fun MI来做匹配。<br>
 具体check [https://github.com/kiddlu/windows-android-driver](https://github.com/kiddlu/windows-android-driver)
+
+###Storage
+不刷userdata分区，动态识别分区大小，直接格式化成对应大小的对应分区。
+
+###
+
 ##Branch
 ###Android-orig
 - 原生线，项目初期进行bringup，调试硬件时用的，后期仅仅用作对比调试用，很少维护。
