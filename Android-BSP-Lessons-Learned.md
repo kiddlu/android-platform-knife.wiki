@@ -106,6 +106,7 @@
 - 开启bootchart需要init支持，还需要添加命令行参数`BOARD_KERNEL_CMDLINE += androidboot.bootchart=120`，之前有个bug就是init解析参数出了问题，导致无法开启bootchart。
 - bootgraph的开启参数，`BOARD_KERNEL_CMDLINE += printk.time=1 initcall_debug`
 - 我做好了[解析脚本封装](https://github.com/kiddlu/oh-my-tools/blob/master/windows/android/bootanalyse.sh)
+- 这里有一个很好的参考 https://blog.feabhas.com/2016/04/boot-times-in-linuxandroid/
 
 ###app launch lentency
 - 使用systrace可以分析 
