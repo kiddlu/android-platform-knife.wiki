@@ -219,7 +219,7 @@ OTG，MTP，CDROM，Diag，Adb等功能都需要加上，驱动需要根据Fun M
 
 - 刷机出现比特位反转，最后查明是电脑USB口的电压和线材问题
 
-- 硬件干扰波拉死RPM导致dump的问题
+- 硬件干扰波拉死RPM导致dump的问题，电压不稳，突然下降导致的死机
 
 - 虽然不是自己遇到的，但是一个很经典，软件定位硬件问题的例子，出现在Playstation经典游戏《古惑狼》上<br>
 [http://blog.jobbole.com/50995/](http://blog.jobbole.com/50995/)
