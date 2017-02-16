@@ -17,3 +17,9 @@ Ramdisk，zImage和cmdline参数等一起构造成了Android的boot.img
 5. 用于SELinux规则建立的*context*和sepolicy
 6. 用来验证签名的verity_key
 7. 系统正常运行进程init, adbd, healthd
+
+-----------------------------------------------------------------------------------------------------------------------
+
+https://selinuxproject.org/page/NB_SEforAndroid_1
+https://selinuxproject.org/page/NB_SEforAndroid_2
+https://events.linuxfoundation.org/sites/events/files/slides/abs2014_seforandroid_smalley.pdf
